@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>AlArab Club 777</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <div class="glassy-header">
+    <h1>👑 AlArab Club 777</h1>
+    <p>بوابتك السحرية للسياحة، العائلة، التجارة، والذكاء الاصطناعي</p>
+    <nav>
+      <a href="about.html">عن النادي</a>
+      <a href="tours.html">الجولات</a>
+      <a href="family.html">العائلة</a>
+      <a href="Awaken Portal.html">البوابة السحرية</a>
+    </nav>
+  </div>
+
+  <section class="agent-section">
+    <div id="chatbox" class="chatbox">🤖 مرحباً! كيف أقدر أساعدك اليوم؟</div>
+    <input type="text" id="userInput" placeholder="اكتب استفسارك هنا...">
+    <button onclick="askAgent()">إرسال</button>
+  </section>
+
+  <section class="features">
+    <h2>✨ المميزات الذكية</h2>
+    <ul>
+      <li>عرض الأسعار مباشرة من Google Sheets</li>
+      <li>صور وفيديوهات من Google Drive</li>
+      <li>نظام كلمات مرور ديناميكي</li>
+      <li>تصميم متجاوب لجميع الأجهزة</li>
+      <li>Agent AI دائم في كل صفحة</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© 2025 AlArabClub777.com | العرّاب</p>
+  </footer>
+
+  <script>
+    async function askAgent() {
+      const message = document.getElementById("userInput").value;
+      const response = await axios.post("https://api.openai.com/v1/chat/completions", {
+        model: "gpt-4",
+        messages: [{ role: "user", content: message }]
+      }, {
+        headers: {
+          "Authorization": "Bearer OPENAI_API_KEY"
+        }
+      });
+      document.getElementById("chatbox").innerText = response.data.choices[0].message.content;
+    }
+  </script>
+</body>
+</html>
